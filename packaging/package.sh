@@ -6,7 +6,7 @@
 #   sh packaging/package.sh windows    # only Windows
 #   sh packaging/package.sh linux      # only Linux
 #
-# macOS   : release/ASCII-Circuit-<version>-macOS-universal.zip   (ASCII Circuit.app, Apple Silicon + Intel)
+# macOS   : release/ASCII-Circuit-<version>-macOS-universal.dmg   (ASCII Circuit.app, Apple Silicon + Intel)
 # Windows : release/ASCII-Circuit-<version>-Windows-x64.zip       (ascii-circuit.exe)
 # Linux   : release/ASCII-Circuit-<version>-Linux-x86_64.tar.gz   (binary, .desktop file, icon)
 #           release/ASCII-Circuit-<version>-Linux-arm64.tar.gz
@@ -59,10 +59,22 @@ if want mac && [ "$(uname)" = Darwin ]; then
   # Ad-hoc signature so the app starts on Apple Silicon (not notarised; see docs).
   cp -R "$LIC" "$APP/Contents/Resources/licenses"
   codesign --force --deep --sign - "$APP"
-  cp packaging/INSTALL.txt "$STAGE/INSTALL.txt"
-  rm -f "$OUT/ASCII-Circuit-$VERSION-macOS-universal.zip"
-  (cd "$STAGE" && ditto -c -k --keepParent "ASCII Circuit.app" "$OUT/ASCII-Circuit-$VERSION-macOS-universal.zip" \
-    && zip -q -r "$OUT/ASCII-Circuit-$VERSION-macOS-universal.zip" INSTALL.txt licenses)
+  # Disk image with the "drag to Applications" window (layout: packaging/macos/dmg-settings.py).
+  DMG="$OUT/ASCII-Circuit-$VERSION-macOS-universal.dmg"
+  rm -f "$DMG" "$OUT/ASCII-Circuit-$VERSION-macOS-universal.zip"
+  DMGBUILD=$(command -v dmgbuild || true)
+  if [ -z "$DMGBUILD" ]; then
+    VENV="$ROOT/target/dmg-venv"
+    if [ ! -x "$VENV/bin/dmgbuild" ]; then
+      echo "Installing dmgbuild into target/dmg-venv …"
+      python3 -m venv "$VENV"
+      "$VENV/bin/pip" install -q --disable-pip-version-check "dmgbuild==1.6.5"
+    fi
+    DMGBUILD="$VENV/bin/dmgbuild"
+  fi
+  "$DMGBUILD" -s packaging/macos/dmg-settings.py \
+    -D app="$APP" -D background="$ROOT/packaging/macos/dmg-background.tiff" \
+    "ASCII Circuit" "$DMG"
 fi
 
 # -------------------------------------------------------------- Windows

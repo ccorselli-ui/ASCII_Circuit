@@ -111,7 +111,7 @@ Get the package for your system from the **[Releases](../../releases)** page. Ea
 
 | System | Package | First start |
 |---|---|---|
-| macOS 11+ (Apple Silicon and Intel) | `ASCII-Circuit-<version>-macOS-universal.zip` | Move **ASCII Circuit.app** to *Applications*, then right-click → *Open* (the app is not notarised). |
+| macOS 11+ (Apple Silicon and Intel) | `ASCII-Circuit-<version>-macOS-universal.dmg` | Open the disk image and drag **ASCII Circuit** onto *Applications*. The app is not notarised: on first start, right-click → *Open*, or on newer macOS *System Settings → Privacy & Security → Open Anyway*. |
 | Windows 10/11 (64-bit) | `ASCII-Circuit-<version>-Windows-x64.zip` | Unzip, then double-click **ASCII Circuit.exe**. If SmartScreen warns you, choose *More info* → *Run anyway* (the app is not code-signed). |
 | Linux x86_64 / arm64 (glibc 2.28+) | `ASCII-Circuit-<version>-Linux-<arch>.tar.gz` | `tar -xzf …`, then `./ascii-circuit`, or `./install.sh` to add a menu entry. |
 
@@ -138,7 +138,7 @@ You need [Rust](https://rustup.rs) (stable, 1.92 or newer).
 ```sh
 cargo run --release              # build and start the desktop app
 cargo test                       # unit tests and UI tests driven by simulated mouse input
-sh packaging/package.sh          # stand-alone packages for macOS, Windows and Linux -> release/
+sh packaging/package.sh          # macOS .dmg, Windows .zip, Linux .tar.gz -> release/
 sh packaging/build-web.sh        # browser version -> dist/ (static files)
 ```
 

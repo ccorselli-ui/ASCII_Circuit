@@ -29,7 +29,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: release/*.zip
+          path: release/*.dmg
 
   windows:
     runs-on: windows-latest
@@ -99,5 +99,6 @@ jobs:
         with:
           generate_release_notes: true
           files: |
+            artefacts/**/*.dmg
             artefacts/**/*.zip
             artefacts/**/*.tar.gz

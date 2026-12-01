@@ -6,7 +6,8 @@ installed: no runtime, no browser, no internet connection.
 
 macOS (11 Big Sur or newer, Apple Silicon and Intel)
 ----------------------------------------------------
-1. Unzip and drag "ASCII Circuit.app" into your Applications folder.
+1. Open the .dmg file and drag "ASCII Circuit" onto the Applications
+   folder shown next to it. Then eject the disk image.
 2. The app is not notarised by Apple. The first time, right-click (or
    Ctrl-click) the app and choose "Open", then confirm with "Open".
    If macOS still refuses: System Settings > Privacy & Security >
