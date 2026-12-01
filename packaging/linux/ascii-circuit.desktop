@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ASCII Circuit
+GenericName=Circuit drawing
+Comment=Draw electronic circuits with ASCII characters
+Exec=ascii-circuit
+Icon=ascii-circuit
+Terminal=false
+Categories=Development;Electronics;Graphics;
+Keywords=circuit;schematic;ascii;electronics;
+StartupWMClass=ascii-circuit

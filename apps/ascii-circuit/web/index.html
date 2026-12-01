@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#06080d">
+  <title>ASCII Circuit – Schaltungen mit ASCII-Zeichen zeichnen</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #06080d; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #b9c2d3; }
+    canvas#app_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    #loading .mark { width: 44px; height: 44px; border-radius: 12px; background: #2f7de8; box-shadow: 0 8px 24px -12px rgba(47,125,232,.9); display: grid; place-items: center; }
+    #loading .name { font-weight: 600; color: #f1f4fa; font-size: 18px; letter-spacing: -0.01em; }
+    #loading .hint { font-size: 13px; color: #8791a5; }
+    #loading pre { max-width: 80vw; white-space: pre-wrap; color: #f0bd88; font-size: 12px; }
+    .bar { width: 160px; height: 3px; border-radius: 3px; background: #151a25; overflow: hidden; }
+    .bar::after { content: ""; display: block; width: 40%; height: 100%; background: #2f7de8; border-radius: 3px; animation: slide 1.1s ease-in-out infinite; }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    #fallback { display: none; position: absolute; inset: 0; overflow: hidden; }
+    #fallback.show { display: block; }
+    #fallback picture, #fallback img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+    #fallback .note { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); width: min(560px, calc(100vw - 32px)); box-sizing: border-box;
+      background: rgba(18,23,34,.92); border: 1px solid #1f2633; border-radius: 14px; padding: 14px 18px; box-shadow: 0 30px 80px -40px rgba(0,0,0,.9);
+      font-size: 13.5px; line-height: 1.5; color: #b9c2d3; backdrop-filter: blur(8px); }
+    #fallback .note b { color: #f1f4fa; font-weight: 600; }
+    #fallback .note .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e8c16a; margin-right: 8px; box-shadow: 0 0 0 4px rgba(210,153,34,.2); }
+  </style>
+</head>
+<body>
+  <canvas id="app_canvas"></canvas>
+  <div id="loading">
+    <div class="mark">
+      <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M1 7h5l2-5 3 10 3-10 3 10 2-5h6"/></svg>
+    </div>
+    <div class="name">ASCII Circuit</div>
+    <div class="bar"></div>
+    <div class="hint">Wird geladen …</div>
+  </div>
+  <div id="fallback" role="img" aria-label="Vorschau von ASCII Circuit">
+    <picture>
+      <source media="(max-width: 520px)" srcset="preview-390.png">
+      <source media="(max-width: 1000px)" srcset="preview-768.png">
+      <img src="preview-1440.png" alt="ASCII Circuit: Werkzeuge links, Zeichenfläche mit einer Schaltung in der Mitte, Eigenschaften rechts">
+    </picture>
+    <div class="note"><span class="dot"></span><b>Vorschaubild.</b> Die Live-Version im Browser braucht WebGL, das hier abgeschaltet ist. Die Desktop-App für macOS, Linux und Windows läuft ohne Browser.</div>
+  </div>
+  <script type="module">
+    import init from "./ascii-circuit.js";
+    init().catch((e) => {
+      console.error(e);
+      document.getElementById("loading")?.remove();
+      document.getElementById("app_canvas")?.remove();
+      document.getElementById("fallback")?.classList.add("show");
+    });
+  </script>
+</body>
+</html>

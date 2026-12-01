@@ -1,0 +1,7 @@
+target/
+.tools/
+dist/
+release/
+.DS_Store
+.claude/
+.cursor/
