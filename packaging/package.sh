@@ -27,6 +27,12 @@ rm -rf "$STAGE"
 mkdir -p "$STAGE"
 
 want() { [ "$WHAT" = all ] || [ "$WHAT" = "$1" ]; }
+
+# Licences shipped in every package: the app (GPL) and the embedded fonts (OFL).
+LIC="$STAGE/licenses"
+mkdir -p "$LIC"
+cp LICENSE "$LIC/LICENSE.txt"
+cp assets/fonts/*-OFL.txt "$LIC/"
 say() { printf '\n==> %s\n' "$*"; }
 
 # ---------------------------------------------------------------- macOS
@@ -51,11 +57,12 @@ if want mac && [ "$(uname)" = Darwin ]; then
   done
   iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
   # Ad-hoc signature so the app starts on Apple Silicon (not notarised; see docs).
+  cp -R "$LIC" "$APP/Contents/Resources/licenses"
   codesign --force --deep --sign - "$APP"
   cp packaging/INSTALL.txt "$STAGE/INSTALL.txt"
   rm -f "$OUT/ASCII-Circuit-$VERSION-macOS-universal.zip"
   (cd "$STAGE" && ditto -c -k --keepParent "ASCII Circuit.app" "$OUT/ASCII-Circuit-$VERSION-macOS-universal.zip" \
-    && zip -q "$OUT/ASCII-Circuit-$VERSION-macOS-universal.zip" INSTALL.txt)
+    && zip -q -r "$OUT/ASCII-Circuit-$VERSION-macOS-universal.zip" INSTALL.txt licenses)
 fi
 
 # -------------------------------------------------------------- Windows
@@ -67,6 +74,7 @@ if want windows; then
   mkdir -p "$W"
   cp target/x86_64-pc-windows-gnu/release/ascii-circuit.exe "$W/ASCII Circuit.exe"
   cp packaging/INSTALL.txt "$W/INSTALL.txt"
+  cp -R "$LIC" "$W/licenses"
   rm -f "$OUT/ASCII-Circuit-$VERSION-Windows-x64.zip"
   (cd "$STAGE" && zip -q -r "$OUT/ASCII-Circuit-$VERSION-Windows-x64.zip" "$(basename "$W")")
 fi
@@ -96,6 +104,7 @@ if want linux; then
     cp assets/icon/icon-256.png "$L/ascii-circuit.png"
     cp packaging/linux/install.sh "$L/install.sh"
     cp packaging/INSTALL.txt "$L/INSTALL.txt"
+    cp -R "$LIC" "$L/licenses"
     chmod +x "$L/ascii-circuit" "$L/install.sh"
     tar -C "$STAGE" -czf "$OUT/ASCII-Circuit-$VERSION-Linux-$arch.tar.gz" "$(basename "$L")"
   done

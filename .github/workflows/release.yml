@@ -46,6 +46,9 @@ jobs:
           New-Item -ItemType Directory -Force -Path "release/$dir" | Out-Null
           Copy-Item target/release/ascii-circuit.exe "release/$dir/ASCII Circuit.exe"
           Copy-Item packaging/INSTALL.txt "release/$dir/INSTALL.txt"
+          New-Item -ItemType Directory -Force -Path "release/$dir/licenses" | Out-Null
+          Copy-Item LICENSE "release/$dir/licenses/LICENSE.txt"
+          Copy-Item assets/fonts/*-OFL.txt "release/$dir/licenses/"
           Compress-Archive -Path "release/$dir" -DestinationPath "release/$dir.zip" -Force
       - uses: actions/upload-artifact@v4
         with:

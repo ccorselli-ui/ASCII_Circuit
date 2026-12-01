@@ -171,4 +171,4 @@ The idea comes from Andreas Weber's [AACircuit](https://github.com/Andy1978/AACi
 
 ## Licence
 
-ASCII Circuit is licensed under **GPL-3.0-or-later**. The bundled fonts Inter, Sora and JetBrains Mono are under the SIL Open Font License (`assets/fonts/`).
+ASCII Circuit is licensed under **GPL-3.0-or-later**. The bundled fonts [Inter](https://github.com/rsms/inter), [Sora](https://github.com/sora-xor/sora-font) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) are under the SIL Open Font License 1.1; their licence texts are in [`assets/fonts/`](assets/fonts/) and in the `licenses/` folder of every package.
